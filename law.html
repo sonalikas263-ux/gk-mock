@@ -26,7 +26,7 @@ button{width:100%;padding:14px;font:700 1rem system-ui,sans-serif;background:var
 <body>
 <main>
 <h1>LLM Law Mock Test</h1>
-<p>10 sawaal, har sahi jawab ka 1 mark. Saare jawab chuno, phir Submit dabao.</p>
+<p>10 questions, 1 mark for each correct answer. Select all your answers, then click Submit.</p>
 <div id="quiz"></div>
 <p id="msg" role="alert"></p>
 <div id="result" hidden></div>
@@ -60,7 +60,7 @@ btn.onclick = () => {
   if (!result.hidden) { render(); scrollTo(0,0); return; }
   const picked = Q.map((_,i) => document.querySelector(`input[name=q${i}]:checked`));
   const left = picked.map((p,i) => p ? null : i+1).filter(Boolean);
-  if (left.length) { msg.textContent = 'Ye sawaal baaki hain: ' + left.join(', '); return; }
+  if (left.length) { msg.textContent = 'some more ques left: ' + left.join(', '); return; }
   let score = 0;
   Q.forEach(([,,ans],i) => {
     const inputs = document.querySelectorAll(`input[name=q${i}]`);
@@ -69,9 +69,9 @@ btn.onclick = () => {
     if (+picked[i].value === ans) score++;
     else picked[i].parentElement.classList.add('wrong');
   });
-  const note = score >= 8 ? 'Bahut badhiya!' : score >= 5 ? 'Accha hai, thodi aur practice karo.' : 'Koi baat nahi, jawab dekh ke dobara try karo.';
-  result.innerHTML = `Tumhare marks<b>${score} / ${Q.length}</b>${note}<br>Upar har sawaal ka sahi jawab dekh lo.`;
-  result.hidden = false; msg.textContent = ''; btn.textContent = 'Dobara try karo';
+  const note = score >= 8 ? 'wahh bachhaaaaaa hehe!' : score >= 5 ? 'Accha hai, thodi aur practice karo.' : 'Koi baat nahi, jawab dekh ke dobara try karo.';
+  result.innerHTML = `ur marks<b>${score} / ${Q.length}</b>${note}<br>pls check correct answer.`;
+  result.hidden = false; msg.textContent = ''; btn.textContent = 'try again';
   result.scrollIntoView({block:'center'});
 };
 render();
