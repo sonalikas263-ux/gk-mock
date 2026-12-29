@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Law Mock Test</title>
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#14213d;--blue:#2447c5;--line:#c9d3ea;--ok:#13795b;--bad:#b42335;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101725;--card:#182235;--ink:#e8edf8;--blue:#8ca6ff;--line:#34425f;--ok:#5fd0a5;--bad:#ff8a97;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 40px}
+h1{margin:0 0 4px;font-size:1.8rem}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:16px 0;padding:14px;min-width:0}
+legend{float:left;width:100%;font-weight:700;padding:0;margin-bottom:8px}
+label{clear:both;display:flex;gap:10px;align-items:center;padding:9px 6px;cursor:pointer;border-radius:4px}
+input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+label.right{color:var(--ok);font-weight:700;outline:2px solid var(--ok)}
+label.wrong{color:var(--bad);outline:2px solid var(--bad)}
+button{width:100%;padding:14px;font:700 1rem system-ui,sans-serif;background:var(--blue);color:var(--card);border:0;border-radius:6px;cursor:pointer}
+#result{background:var(--card);border:2px solid var(--blue);border-radius:6px;padding:16px;text-align:center;margin-bottom:12px}
+#result b{display:block;font-size:2.4rem}
+#msg{color:var(--bad);text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>LLM Law Mock Test</h1>
+<p>10 sawaal, har sahi jawab ka 1 mark. Saare jawab chuno, phir Submit dabao.</p>
+<div id="quiz"></div>
+<p id="msg" role="alert"></p>
+<div id="result" hidden></div>
+<button id="btn" type="button">Submit</button>
+</main>
+<script>
+// [question, [options], correct option index]
+const Q = [
+["Under Hohfeld’s analysis, what is the jural correlative of a privilege (liberty)?", ["Duty", "No-right", "Liability", "Disability"], 1],
+["In Minerva Mills v. Union of India (1980), which was held to be part of the basic structure?", ["Right to property", "Unlimited amending power of Parliament", "Supremacy of Directive Principles", "Limited amending power of Parliament"], 3],
+["H.L.A. Hart’s ultimate test of legal validity is the:", ["Rule of recognition", "Grundnorm", "Command of the sovereign", "Rule of adjudication"], 0],
+["M.C. Mehta v. Union of India (1987, oleum gas leak) laid down:", ["Strict liability with exceptions", "Vicarious liability", "Absolute liability", "Contributory negligence"], 2],
+["Under Article 38(1) of the ICJ Statute, judicial decisions are:", ["A primary source", "A subsidiary means for determining rules of law", "Binding on all States", "Irrelevant"], 1],
+["In Mohori Bibee v. Dharmodas Ghose (1903), a minor’s agreement was held:", ["Voidable", "Valid if beneficial", "Enforceable after ratification", "Void ab initio"], 3],
+["Maneka Gandhi v. Union of India (1978) held that procedure established by law must be:", ["Fair, just and reasonable", "Merely enacted by a legislature", "Approved by the President", "Based only on custom"], 0],
+["Who propounded the Grundnorm theory?", ["Austin", "Savigny", "Kelsen", "Pound"], 2],
+["The nine-judge bench that declared privacy a fundamental right decided:", ["A.K. Gopalan", "K.S. Puttaswamy", "Golaknath", "Shreya Singhal"], 1],
+["In R v. Dudley and Stephens (1884), the court held that:", ["Necessity is a complete defence to murder", "Consent excuses homicide", "Necessity is no defence to murder", "Acts at sea are outside criminal law"], 2]
+];
+const quiz = document.getElementById('quiz'), btn = document.getElementById('btn'),
+      msg = document.getElementById('msg'), result = document.getElementById('result');
+
+function render(){
+  quiz.innerHTML = Q.map(([q,opts],i) => `<fieldset><legend>${i+1}. ${q}</legend>` +
+    opts.map((o,j) => `<label><input type="radio" name="q${i}" value="${j}"> ${'ABCD'[j]}. ${o}</label>`).join('') +
+    '</fieldset>').join('');
+  result.hidden = true; msg.textContent = ''; btn.textContent = 'Submit';
+}
+
+btn.onclick = () => {
+  if (!result.hidden) { render(); scrollTo(0,0); return; }
+  const picked = Q.map((_,i) => document.querySelector(`input[name=q${i}]:checked`));
+  const left = picked.map((p,i) => p ? null : i+1).filter(Boolean);
+  if (left.length) { msg.textContent = 'Ye sawaal baaki hain: ' + left.join(', '); return; }
+  let score = 0;
+  Q.forEach(([,,ans],i) => {
+    const inputs = document.querySelectorAll(`input[name=q${i}]`);
+    inputs.forEach(x => x.disabled = true);
+    inputs[ans].parentElement.classList.add('right');
+    if (+picked[i].value === ans) score++;
+    else picked[i].parentElement.classList.add('wrong');
+  });
+  const note = score >= 8 ? 'Bahut badhiya!' : score >= 5 ? 'Accha hai, thodi aur practice karo.' : 'Koi baat nahi, jawab dekh ke dobara try karo.';
+  result.innerHTML = `Tumhare marks<b>${score} / ${Q.length}</b>${note}<br>Upar har sawaal ka sahi jawab dekh lo.`;
+  result.hidden = false; msg.textContent = ''; btn.textContent = 'Dobara try karo';
+  result.scrollIntoView({block:'center'});
+};
+render();
+</script>
+</body>
+</html>
