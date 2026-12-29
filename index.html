@@ -60,7 +60,7 @@ btn.onclick = () => {
   if (!result.hidden) { render(); scrollTo(0,0); return; }
   const picked = Q.map((_,i) => document.querySelector(`input[name=q${i}]:checked`));
   const left = picked.map((p,i) => p ? null : i+1).filter(Boolean);
-  if (left.length) { msg.textContent = 'Ye sawaal baaki hain: ' + left.join(', '); return; }
+  if (left.length) { msg.textContent = 'some more ques left: ' + left.join(', '); return; }
   let score = 0;
   Q.forEach(([,,ans],i) => {
     const inputs = document.querySelectorAll(`input[name=q${i}]`);
@@ -69,9 +69,9 @@ btn.onclick = () => {
     if (+picked[i].value === ans) score++;
     else picked[i].parentElement.classList.add('wrong');
   });
-  const note = score >= 8 ? 'Bahut badhiya!' : score >= 5 ? 'Accha hai, thodi aur practice karo.' : 'Koi baat nahi, jawab dekh ke dobara try karo.';
-  result.innerHTML = `Tumhare marks<b>${score} / ${Q.length}</b>${note}<br>Upar har sawaal ka sahi jawab dekh lo.`;
-  result.hidden = false; msg.textContent = ''; btn.textContent = 'Dobara try karo';
+  const note = score >= 8 ? 'are wahhhh!' : score >= 5 ? 'Accha hai, thodi aur practice karo.' : 'Koi baat nahi, jawab dekh ke dobara try karo.';
+  result.innerHTML = `tmr number haha<b>${score} / ${Q.length}</b>${note}<br>sabu answer thk se dekha bujhla n padha padhi tk kra`;
+  result.hidden = false; msg.textContent = ''; btn.textContent = 'r thre try kra';
   result.scrollIntoView({block:'center'});
 };
 render();
